@@ -13,7 +13,19 @@ if (-not (Test-Path $pidFile)) {
     exit 0
 }
 
-$pidText = (Get-Content $pidFile -Raw).Trim()
+$pidContent = Get-Content -LiteralPath $pidFile -Raw
+if ([string]::IsNullOrWhiteSpace($pidContent)) {
+    $listener = Get-NetTCPConnection -LocalPort 80 -State Listen -ErrorAction SilentlyContinue |
+        Select-Object -First 1
+    if ($listener) {
+        throw "The project Nginx PID file is empty while port 80 is listening; refusing to stop an unverified process."
+    }
+    Remove-Item -LiteralPath $pidFile -Force
+    Write-Host "Removed the empty project Nginx PID file; Nginx is not listening on port 80."
+    exit 0
+}
+
+$pidText = $pidContent.Trim()
 if ($pidText -notmatch '^\d+$') {
     throw "The project Nginx PID file is invalid: $pidFile"
 }

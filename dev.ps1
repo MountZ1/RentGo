@@ -27,7 +27,12 @@ function Get-ProjectNginxMaster {
         return $null
     }
 
-    $pidText = (Get-Content $nginxPIDFile -Raw).Trim()
+    $pidContent = Get-Content -LiteralPath $nginxPIDFile -Raw
+    if ([string]::IsNullOrWhiteSpace($pidContent)) {
+        return $null
+    }
+
+    $pidText = $pidContent.Trim()
     if ($pidText -notmatch '^\d+$') {
         throw "The project Nginx PID file is invalid: $nginxPIDFile"
     }
@@ -203,4 +208,4 @@ Write-Host "Fleet API: http://api-fleet.test/api/v1"
 Write-Host "Gateway:   http://api-gateway.test/api/v1"
 Write-Host "Frontend:  http://rentgo.test"
 Write-Host "Stop services with .\stop-dev.ps1 -Service all (or fleet, gateway, frontend, nginx)."
-Write-Host "Nginx listens on port 80; application ports remain internal (Fleet 8081, gateway 3000, Vite 5173)."
+Write-Host "Nginx listens on port 80; application ports remain internal (Fleet 8081, gateway 3000, SvelteKit 5173)."
