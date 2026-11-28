@@ -1,0 +1,93 @@
+syntax = "proto3";
+
+package rentgo.fleet.v1;
+
+option go_package = "github.com/MountZ1/RentGo/model/gen/go/fleet/v1;fleetv1";
+
+import "google/protobuf/timestamp.proto";
+
+enum GarageStatus {
+  GARAGE_STATUS_UNSPECIFIED = 0;
+  GARAGE_STATUS_ACTIVE = 1;
+  GARAGE_STATUS_INACTIVE = 2;
+}
+
+enum FleetType {
+  FLEET_TYPE_UNSPECIFIED = 0;
+  FLEET_TYPE_CAR = 1;
+  FLEET_TYPE_MOTORBIKE = 2;
+}
+
+enum FleetStatus {
+  FLEET_STATUS_UNSPECIFIED = 0;
+  FLEET_STATUS_ACTIVE = 1;
+  FLEET_STATUS_INACTIVE = 2;
+  FLEET_STATUS_MAINTENANCE = 3;
+}
+
+enum ServiceType {
+  SERVICE_TYPE_UNSPECIFIED = 0;
+  SERVICE_TYPE_ROUTINE = 1;
+  SERVICE_TYPE_REPAIR = 2;
+  SERVICE_TYPE_INSPECTION = 3;
+}
+
+enum ServiceStatus {
+  SERVICE_STATUS_UNSPECIFIED = 0;
+  SERVICE_STATUS_SCHEDULED = 1;
+  SERVICE_STATUS_IN_PROGRESS = 2;
+  SERVICE_STATUS_COMPLETED = 3;
+  SERVICE_STATUS_CANCELLED = 4;
+}
+
+message Garage {
+  uint64 id = 1;
+  string name = 2;
+  string code = 3;
+  string province = 4;
+  string city = 5;
+  string address = 6;
+  string postal_code = 7;
+  optional double latitude = 8;
+  optional double longitude = 9;
+  GarageStatus status = 10;
+  string phone = 11;
+  optional string email = 12;
+  google.protobuf.Timestamp created_at = 13;
+  google.protobuf.Timestamp updated_at = 14;
+}
+
+message Fleet {
+  uint64 id = 1;
+  string plate_number = 2;
+  string brand = 3;
+  string model = 4;
+  uint32 year = 5;
+  FleetType type = 6;
+  uint32 seat_capacity = 7;
+  uint64 garage_id = 8;
+  FleetStatus status = 9;
+  uint64 odometer_km = 10;
+  uint64 next_service_km = 11;
+  repeated string photos = 12;
+  string description = 13;
+  google.protobuf.Timestamp created_at = 14;
+  google.protobuf.Timestamp updated_at = 15;
+}
+
+message ServiceSchedule {
+  uint64 id = 1;
+  uint64 fleet_id = 2;
+  ServiceType type = 3;
+  ServiceStatus status = 4;
+  google.protobuf.Timestamp schedule_date = 5;
+  uint64 current_km = 6;
+  google.protobuf.Timestamp service_in_date = 7;
+  google.protobuf.Timestamp service_out_date = 8;
+  double cost = 9;
+  string workshop_name = 10;
+  string notes = 11;
+  uint64 created_by = 12;
+  google.protobuf.Timestamp created_at = 13;
+  google.protobuf.Timestamp updated_at = 14;
+}
